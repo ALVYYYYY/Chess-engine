@@ -1,0 +1,47 @@
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "lichess-10000-bounded-h64-e40.json"]
+[Black "material"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"]
+
+2. Qh5 Nc6 3. Bb5 Qe7 4. Nc3 Rb8 5. Nd5 Qd6 6. Nf3 Ra8 7. Ng5 Nh6 8. O-O Rb8 9. Rb1 Ra8 10. d3 Rb8 11. Be3 Ra8 12. Rfe1 a6 13. Bc4 Rb8 14. h3 Ra8 15. Bc5 Qxc5 16. Nxc7+ Ke7 17. Nxa8 f6 18. Nf7 g6 19. b4 gxh5 20. bxc5 Nxf7 21. Nb6 Bg7 22. Nxc8+ Rxc8 23. Bxf7 Kxf7 24. Rxb7 Rd8 25. Rb6 Ra8 26. Rb7 Rd8 27. Rb6 Ra8 28. h4 Ra7 29. Rb3 Ra8 30. Rb7 Rd8 31. Rb6 Ra8 32. Rb7 Rd8 33. Rb6 Ra8 34. c3 Ra7 35. Rd1 Ra8 36. Rb7 Rd8 37. Rb6 Ra8 38. Rb7 Rd8 39. Rdb1 Ke8 40. R1b6 Bf8 41. Rxa6 Bxc5 42. Ra4 Rc8 43. a3 Rd8 44. Ra6 Rc8 45. Ra4 Rd8 46. Rb5 d6 47. Rc4 Rd7 48. Rb3 Kf8 49. Ra4 Kg8 50. Ra8+ Kg7 51. Rc8 Na7 52. Re8 Nc6 53. Rc8 Na7 54. Rcb8 Nc6 55. R8b7 Rxb7 56. Rxb7+ Kg8 57. Rc7 Na7 58. Re7 Kh8 59. g3 Kg8 60. Kg2 Kh8 61. Kg1 Kg8 62. Kg2 Kh8 63. Kf3 Kg8 64. Ke2 Nb5 65. Re8+ Kf7 66. Rb8 Nxc3+ 67. Kd2 Bd4 68. Rb7+ Kg8 69. Rb8+ Kg7 70. Ke1 Kh6 71. Rf8 Kg7 72. Rb8 Kh6 73. Rf8 Kg6 74. Rg8+ Kf7 75. Rh8 Kg6 76. Rg8+ Kf7 77. Rh8 Kg7 78. Rd8 Bc5 79. Rd7+ Kg6 80. Kd2 Nb1+ 81. Kc2 Nxa3+ *
+
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "material"]
+[Black "lichess-10000-bounded-h64-e40.json"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"]
+
+2. a3 Qh4 3. d3 Nc6 4. a4 Bb4+ 5. c3 Bc5 6. g3 Qf6 7. f3 Rb8 8. a5 Bxg1 9. Rxg1 d5 10. exd5 Nd8 11. c4 Qa6 12. c5 Bd7 13. d4 Qf6 14. Qe2 Ne7 15. dxe5 Qf5 16. d6 cxd6 17. exd6 Be6 18. dxe7 Kxe7 19. b4 Re8 20. a6 bxa6 21. Qxa6 Rxb4 22. Qxa7+ Kf6 23. Nd2 Bd5+ 24. Kf2 Bc6 25. Qa5 Rb3 26. f4 Nb7 27. Qa7 Qc2 28. Ra6 Rf3+ 29. Kg2 Nd8 30. Qd7 Rf2+ 31. Kh3 Qf5+ 32. Qxf5+ Kxf5 33. Bd3+ Ke6 34. Bxh7 Kd5 35. Nb3 Bd7+ 36. g4 Kc4 37. Rb6 Ree2 38. Bg8 Rxh2+ 39. Kg3 Ba4 40. Rd1 Reg2+ 41. Kf3 Bc6+ 42. Rxc6 Nxc6 43. Bxf7+ Kb4 44. Be8 Rf2+ 45. Ke4 Re2+ 46. Be3 Rh3 47. Rd3 Na7 48. Bf7 Rg3 49. Be6 Rgg2 50. Bd7 Rb2 51. Be6 Nc6 52. Kd5 Ne7+ 53. Kd6 Ng6 54. Kc7 Nh4 55. Kb8 Rbe2 56. Kc8 Re1 57. Bd5 Rxe3 58. Rxe3 Rxg4 59. Re4+ Ka3 60. Kd8 g5 61. Ke8 gxf4 62. Kf8 Nf3 63. Ke7 Rg7+ 64. Kd8 Rg4 65. Ke8 Rh4 66. Kf8 Rh8+ 67. Kg7 Rh4 68. Kf8 Rh8+ 69. Kg7 Rh4 70. Kg8 Rg4+ 71. Kh8 Rh4+ 72. Kg7 Rg4+ 73. Kf8 Rh4 74. Kg8 Rg4+ 75. Kh8 Rh4+ 76. Kg7 Rg4+ 77. Kf8 Rh4 78. Ke7 Rh7+ 79. Kd8 Rh5 80. Bf7 Rh8+ 81. Re8 Rh1 *
+
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "lichess-10000-bounded-h64-e40.json"]
+[Black "material"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"]
+
+2. e3 Nd7 3. Nc3 Ngf6 4. Bb5 Rb8 5. Nf3 Ra8 6. Ne5 Rb8 7. Qf3 c6 8. Nxd7 Kxd7 9. Qf5+ Ke8 10. Qe5 Nd7 11. Bxc6 bxc6 12. Qh5 Rb7 13. Rb1 Qc7 14. Bd2 a6 15. O-O Rb8 16. Rfe1 Rb7 17. h3 Rb8 18. f4 Rb7 19. b4 Rb8 20. Rb3 Rb7 21. h4 Rb8 22. a3 Rb7 23. a4 Rb8 24. a5 Rb7 25. Na2 Rb8 26. Bc3 Rb7 27. g3 Rb8 28. Reb1 Rb7 29. Re1 Rb8 30. Reb1 Rb5 31. Bb2 Bb7 32. Nc3 Kd8 33. Qxf7 Kc8 34. Nxb5 axb5 35. Qe8+ Qd8 36. Qxd8+ Kxd8 37. g4 Ke8 38. g5 Kf7 39. Ba3 Rg8 40. c3 Rh8 41. f5 Rg8 42. h5 Rh8 43. R1b2 Rg8 44. g6+ hxg6 45. hxg6+ Ke8 46. Rh2 Kd8 47. Rh3 Ke8 48. Rh5 Kd8 49. Rh7 Ke8 50. Rh5 Kd8 51. Rh7 Ke8 52. Rh3 Kd8 53. Rh5 Ke8 54. Rh7 Kd8 55. Rh5 Ke8 56. Rh7 Kd8 57. Rh3 Ke8 58. Rh2 Kd8 59. Rh1 Ke8 60. Rh3 Kd8 61. Rh2 Ke8 62. Rh1 Kd8 63. Rh2 Ke8 64. Rh1 Kd8 65. Rh4 Ke8 66. Bb2 Kd8 67. Bc1 Ke8 68. Bb2 Kd8 69. Bc1 Ke8 70. Ba3 Kd8 71. Kh1 Ke8 72. Kg2 Kd8 73. Kf3 Ke8 74. Kf4 Kd8 75. Bb2 Ke8 76. Ra3 Kd8 77. a6 Ba8 78. Kg5 Ke8 79. a7 Kd8 80. Ra5 Ke8 81. Bc1 Kd8 *
+
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "material"]
+[Black "lichess-10000-bounded-h64-e40.json"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"]
+
+2. a3 Nh6 3. a4 Nf5 4. a5 Nh4 5. b3 b5 6. axb6 cxb6 7. b4 Bd7 8. c3 Bb5 9. e3 Bxf1 10. Kxf1 Nc6 11. b5 Na5 12. f3 Rb8 13. e4 dxe4 14. fxe4 e5 15. d5 Qf6+ 16. Nf3 Bd6 17. Bg5 Qg6 18. Bxh4 Qxe4 19. Bg3 O-O 20. Ne1 Rfe8 21. Bf2 Qc4+ 22. Qd3 Qb3 23. c4 Qb4 24. Qc3 Nxc4 25. Qxb4 Bxb4 26. Rxa7 Nd2+ 27. Nxd2 Bxd2 28. Rd7 Rbd8 29. Rxd8 Rxd8 30. Nf3 Rxd5 31. Nxd2 Rxd2 32. g3 Rd1+ 33. Kg2 Rd2 34. Rc1 h5 35. Rc6 e4 36. Rxb6 e3 37. Rb8+ Kh7 38. Rc8 exf2 39. Re8 g5 40. Rf8 Kg7 41. Re8 h4 42. gxh4 gxh4 43. Re7 h3+ 44. Kf1 Kf8 45. Re3 Kg7 46. Rxh3 Kg8 47. b6 Kg7 48. b7 Rb2 49. b8=Q Rxb8 50. Kxf2 Rb2+ 51. Kf3 Rb3+ 52. Kg4 Rb4+ 53. Kf5 Rb5+ 54. Kg4 Rb4+ 55. Kf5 Rb5+ 56. Kg4 Rc5 57. Kh4 Rc4+ 58. Kg5 f6+ 59. Kh5 Rc5+ 60. Kh4 Rc4+ 61. Kh5 Kh7 62. Rh4 Rc1 63. Kg4+ Kg6 64. Kh3 Kg7 65. Rh5 Rc3+ 66. Kg4 Rc4+ 67. Kf5 Rc5+ 68. Kg4 Rc4+ 69. Kf5 Rc5+ 70. Kg4 Rc1 71. Rh4 Rc4+ 72. Kh5 Rc1 73. Kg4 Rc4+ 74. Kh5 Rc5+ 75. Kg4 Rd5 76. Kh3 Rd3+ 77. Kg4 Rd5 78. Kh3 Rd3+ 79. Kg4 Rd4+ 80. Kh5 Rd1 81. Kg4 Kg6 *

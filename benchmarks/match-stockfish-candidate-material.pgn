@@ -1,0 +1,47 @@
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "model-stockfish-candidate.json"]
+[Black "material"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"]
+
+2. Nc3 Nc6 3. Bc4 Rb8 4. Qh5 Qe7 5. Nd5 Nf6 6. Nxc7+ Kd8 7. Ne6+ dxe6 8. Qe2 Ra8 9. h4 Rb8 10. Rh3 Ra8 11. h5 Rb8 12. Kf1 Ra8 13. Nf3 Rb8 14. Nh4 Ra8 15. d3 Rb8 16. g4 Ra8 17. g5 Nd7 18. Kg2 Rb8 19. Rb1 Ra8 20. Bd2 Rb8 21. Rg1 Ra8 22. Bb3 Rb8 23. Bc1 Nd4 24. Qg4 Nxb3 25. cxb3 Ra8 26. Qe2 Rb8 27. Rg3 Ra8 28. Rd1 Rb8 29. d4 exd4 30. Rxd4 Ra8 31. b4 Rb8 32. Bf4 Ra8 33. b5 Ke8 34. Bd6 Qd8 35. e5 Bxd6 36. exd6 Rb8 37. Nf5 Kf8 38. Ne7 Qb6 39. Rc4 Nc5 40. b4 Qxd6 41. Nxc8 Rxc8 42. Rxc5 Rxc5 43. bxc5 Qxc5 44. a4 Kg8 45. Qd3 b6 46. Qd8+ Qf8 47. Qc7 Qa8+ 48. Rf3 f6 49. Qd7 e5 50. gxf6 gxf6 51. h6 Qxf3+ 52. Kxf3 e4+ 53. Kg3 Kf8 54. Qg7+ Ke8 55. Qxh8+ Ke7 56. Qxh7+ Kd6 57. Qxa7 f5 58. Kf4 e3 59. Qxb6+ Kd7 60. Kxe3 Ke7 61. Qb7+ Kf6 62. Qa8 Kg6 63. Qb8 Kxh6 64. Qf8+ Kg5 65. Qg7+ Kh5 66. Kf4 Kh4 67. Qh8# 1-0
+
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "material"]
+[Black "model-stockfish-candidate.json"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"]
+
+2. a3 d5 3. exd5 Qxd5 4. a4 Nc6 5. b3 Nf6 6. c3 Bd7 7. b4 O-O-O 8. a5 Qe4+ 9. Qe2 Qc2 10. Qd1 Qe4+ 11. Qe2 Qc2 12. Qd1 Qxd1+ 13. Kxd1 Ng4 14. Ke2 f6 15. a6 b6 16. b5 Nb8 17. c4 Bc5 18. Nh3 Bd4 19. Ra2 Rhe8 20. Ra3 Be6 21. Ra4 e4 22. Rb4 Rd7 23. Ra4 g5 24. Rb4 c5 25. bxc6 Nxc6 26. Ra4 Kc7 27. Ke1 Red8 28. Ra3 Nce5 29. f3 exf3 30. gxf3 Nh6 31. c5 Bxc5 32. Rc3 Nd3+ 33. Bxd3 Rxd3 34. Rxd3 Rxd3 35. Ng1 Bc8 36. h4 g4 37. fxg4 Nxg4 38. h5 Bxa6 39. Nc3 f5 40. Na4 Bd4 41. Nb2 Rb3 42. Na4 Rd3 43. Nb2 Rb3 44. Na4 h6 45. Ne2 Bf2+ 46. Kd1 Rd3 47. Nec3 Ne3+ 48. Ke2 Ng4 49. Kd1 Ne3+ 50. Ke2 Bg3 51. dxe3 Rxc3+ 52. Kf3 Rc4 53. Nxb6 axb6 54. Kxg3 Rg4+ 55. Kh3 Rg5 56. Kh4 Be2 57. Kh3 Rxh5+ 58. Kg2 Bf3+ 59. Kxf3 Rxh1 60. Bb2 Rh3+ 61. Kf4 Rh5 62. Ke5 Kd7 63. Kf6 Kd6 64. Kg6 Rg5+ 65. Kxh6 Rg1 66. Kh7 Kd5 67. Kh8 Ke4 68. Bd4 b5 69. Bc5 Rg4 70. Kh7 Kf3 71. Kh8 Kg2 72. Kh7 Rc4 73. Bb6 Rc6 74. Bd8 Rc8 75. Bf6 Rc5 76. Kg8 Rc8+ 77. Kh7 b4 78. Kh6 Re8 79. Bg5 b3 80. Bf6 Rxe3 81. Bg7 Re6+ 82. Kg5 Re7 83. Bf6 Re2 84. Kxf5 b2 85. Bxb2 Rxb2 86. Ke6 Rb5 87. Kd7 Re5 88. Kc8 Re7 89. Kd8 Re4 90. Kd7 Re5 91. Kc8 Re7 92. Kd8 Re4 93. Kd7 Re3 94. Kc8 Rd3 95. Kc7 Rd5 96. Kb8 Rd7 97. Kc8 Rf7 98. Kd8 Rf8+ 99. Ke7 Rf3 100. Kd8 Rf7 101. Ke8 Ra7 *
+
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "model-stockfish-candidate.json"]
+[Black "material"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"]
+
+2. c4 dxc4 3. Nf3 Nc6 4. e3 Be6 5. Qa4 Qd7 6. Ng5 b5 7. Qxb5 Rb8 8. Qc5 Rb4 9. Nxe6 Qxe6 10. d5 Qd7 11. dxc6 Qd6 12. Qxd6 cxd6 13. c7 Kd7 14. a3 Rb7 15. Bd2 Rxc7 16. a4 Nh6 17. Ba5 Rc8 18. b4 cxb3 19. Nd2 b2 20. Bb5+ Ke6 21. Rb1 Rc2 22. Kd1 Rc5 23. Rxb2 Rg8 24. Nb3 Rc8 25. Nd4+ Kf6 26. Rf1 Rc5 27. Bb4 Rc7 28. Ba5 Rc8 29. Ba6 Re8 30. Bb7 Rh8 31. Nc6 Ng4 32. Nxa7 Nxh2 33. Rh1 Ng4 34. Rh3 Rb8 35. Ke1 Re8 36. Bc6 Ne5 37. Bc3 Rd8 38. f4 g5 39. fxe5+ dxe5 40. Rf3+ Ke6 41. Rb7 Rd6 42. Be4 f6 43. Rc7 Bg7 44. Bb4 g4 45. Bf5+ Kf7 46. Bxd6 gxf3 47. Rxe7+ Kf8 48. Rc7+ Ke8 49. Rxg7 f2+ 50. Kxf2 h5 51. Bg6+ Kd8 52. Bc7# 1-0
+
+[Event "Paired local engine screening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "material"]
+[Black "model-stockfish-candidate.json"]
+[Result "0-1"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"]
+
+2. a3 Nf6 3. a4 c5 4. dxc5 e5 5. b4 h5 6. a5 h4 7. c3 Be7 8. e3 O-O 9. c4 d4 10. exd4 exd4 11. f3 Re8 12. Kd2 Nc6 13. Ra4 Nh5 14. Kc2 g5 15. Kb3 Bf5 16. Ra1 Qc8 17. Ka4 Qe6 18. Kb5 a6+ 19. Kb6 Nxb4+ 20. Kxb7 Qc6# 0-1

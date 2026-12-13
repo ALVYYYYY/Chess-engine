@@ -1,0 +1,175 @@
+{
+  "criticalFen": "r1bqk2r/ppp1bppp/2n5/4p3/8/2P2NP1/P2PPPBP/R1BQK2R w KQkq - 1 8",
+  "settings": {
+    "timeMs": 10000,
+    "maxDepth": 64,
+    "maxNodes": 2000000
+  },
+  "models": [
+    {
+      "model": "data/lichess-10000-bounded-h64-e40.json",
+      "result": {
+        "move": "d2d4",
+        "score": -15,
+        "depth": 5,
+        "nodes": 187256,
+        "timeMs": 10000.1675,
+        "stopped": "time",
+        "qnodes": 168559,
+        "evaluations": 158711,
+        "ttHits": 3875,
+        "ttCutoffs": 542,
+        "betaCutoffs": 29766,
+        "ttEntries": 14821
+      },
+      "iterations": [
+        {
+          "move": "d2d4",
+          "score": -15,
+          "depth": 1,
+          "nodes": 61,
+          "timeMs": 8.127600000000001
+        },
+        {
+          "move": "d2d4",
+          "score": 0,
+          "depth": 2,
+          "nodes": 368,
+          "timeMs": 36.3742
+        },
+        {
+          "move": "d2d4",
+          "score": -19,
+          "depth": 3,
+          "nodes": 3060,
+          "timeMs": 216.92889999999997
+        },
+        {
+          "move": "d1a4",
+          "score": 10,
+          "depth": 4,
+          "nodes": 13935,
+          "timeMs": 804.2894
+        },
+        {
+          "move": "d2d4",
+          "score": -15,
+          "depth": 5,
+          "nodes": 67891,
+          "timeMs": 3655.8519
+        }
+      ]
+    },
+    {
+      "model": "data/model-stockfish-candidate.json",
+      "result": {
+        "move": "f3e5",
+        "score": 28,
+        "depth": 5,
+        "nodes": 160718,
+        "timeMs": 10000.111799999999,
+        "stopped": "time",
+        "qnodes": 143370,
+        "evaluations": 132750,
+        "ttHits": 3668,
+        "ttCutoffs": 755,
+        "betaCutoffs": 26215,
+        "ttEntries": 13679
+      },
+      "iterations": [
+        {
+          "move": "a1b1",
+          "score": 47,
+          "depth": 1,
+          "nodes": 35,
+          "timeMs": 2.5537999999996828
+        },
+        {
+          "move": "c1b2",
+          "score": 49,
+          "depth": 2,
+          "nodes": 556,
+          "timeMs": 47.46759999999995
+        },
+        {
+          "move": "c1b2",
+          "score": 43,
+          "depth": 3,
+          "nodes": 1800,
+          "timeMs": 149.60670000000027
+        },
+        {
+          "move": "c1b2",
+          "score": 43,
+          "depth": 4,
+          "nodes": 12559,
+          "timeMs": 861.4496999999992
+        },
+        {
+          "move": "f3e5",
+          "score": 28,
+          "depth": 5,
+          "nodes": 65120,
+          "timeMs": 4221.7107
+        }
+      ]
+    },
+    {
+      "model": "data/model-tactical-candidate.json",
+      "result": {
+        "move": "e1g1",
+        "score": 6,
+        "depth": 5,
+        "nodes": 161393,
+        "timeMs": 10000.1813,
+        "stopped": "time",
+        "qnodes": 147345,
+        "evaluations": 140775,
+        "ttHits": 3460,
+        "ttCutoffs": 485,
+        "betaCutoffs": 25378,
+        "ttEntries": 10587
+      },
+      "iterations": [
+        {
+          "move": "a1b1",
+          "score": 28,
+          "depth": 1,
+          "nodes": 65,
+          "timeMs": 11.176199999999994
+        },
+        {
+          "move": "c1b2",
+          "score": 44,
+          "depth": 2,
+          "nodes": 424,
+          "timeMs": 45.75
+        },
+        {
+          "move": "d2d3",
+          "score": 11,
+          "depth": 3,
+          "nodes": 3707,
+          "timeMs": 276.2133
+        },
+        {
+          "move": "c1b2",
+          "score": 35,
+          "depth": 4,
+          "nodes": 18316,
+          "timeMs": 1155.8513
+        },
+        {
+          "move": "e1g1",
+          "score": 6,
+          "depth": 5,
+          "nodes": 88803,
+          "timeMs": 5575.2908
+        }
+      ],
+      "positionalScale": 0.25,
+      "san": "O-O",
+      "staticWhiteCpAfterRecapture": -60
+    }
+  ]
+}

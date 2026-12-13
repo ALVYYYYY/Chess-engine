@@ -1,0 +1,45 @@
+{
+  "description": "Short sequential CPU/CUDA comparison with the same PyTorch trainer, data, seed, optimizer, batch size and float32 precision.",
+  "settings": {
+    "source": "data/lichess-10000.jsonl",
+    "cache": "data/cpu-gpu-comparison.cache",
+    "cacheSha256": "e126d2a5fcf56ec5bab7597e684782267108032f0cbda2c34efe29b1ab7da0a7",
+    "trainPositions": 17215,
+    "validationPositions": 949,
+    "epochs": 5,
+    "hidden": 128,
+    "batchSize": 2048,
+    "seed": 1,
+    "amp": false,
+    "cpuThreads": 4
+  },
+  "cpu": {
+    "model": "data/model-comparison-cpu.json",
+    "epochSeconds": [
+      0.095,
+      0.081,
+      0.081,
+      0.077,
+      0.078
+    ],
+    "validationMse": 0.21094762964921956
+  },
+  "cuda": {
+    "model": "data/model-comparison-cuda.json",
+    "gpu": "NVIDIA GeForce RTX 2060",
+    "epochSeconds": [
+      0.194,
+      0.043,
+      0.043,
+      0.04,
+      0.046
+    ],
+    "validationMse": 0.21094761357041128
+  },
+  "limits": [
+    "Times are rounded epoch log values including validation, excluding model export and process startup.",
+    "Only five epochs; no playing-strength comparison was run.",
+    "No engine default model was changed."
+  ],
+  "warmEpochSpeedup": 1.8430232558139537
+}

@@ -1,0 +1,13 @@
+[Event "Casual 5+5 game"]
+[Site "https://lichess.org"]
+[Date "2026.10.27"]
+[White "Opponent"]
+[Black "NeuralChess"]
+[Result "1-0"]
+[TimeControl "300+5"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e5 4. Nc3 Qa5 5. Bd2 e4 6. Nxe4 Qa6
+7. Nxf6+ gxf6 8. e4 h5 9. Nf3 Bg7 10. Be2 h4 11. h3 f5
+12. exf5 d6 13. Bd3 Bxb2 14. Rb1 Bf6 15. O-O Nc6 16. dxc6 bxc6
+17. Bg5 Bd8 18. Re1+ Kd7 19. Bf1 Re8 20. Qxd6+ Kxd6
+21. Red1+ Kc7 22. Bf4+ Re5 23. Bxe5# 1-0

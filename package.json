@@ -1,0 +1,29 @@
+{
+  "name": "neural-chess-engine",
+  "version": "0.1.0",
+  "description": "Node.js chess engine using alpha-beta search and a trained neural position evaluator",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "move": "node src/cli.js",
+    "uci": "node scripts/uci.js",
+    "play": "node scripts/play.js",
+    "train": "node scripts/train.js",
+    "train:gpu": "node scripts/train-gpu.js",
+    "prepare:training": "node scripts/prepare-training.js",
+    "match": "node scripts/match.js",
+    "benchmark": "node scripts/benchmark.js",
+    "bot": "node scripts/lichess-bot.js",
+    "sample:lichess": "node scripts/fetch-lichess-sample.js",
+    "label:pgn": "node scripts/label-pgn.js",
+    "test": "node --test",
+    "test:core": "node --test test/search.test.js test/model.test.js test/train.test.js test/time.test.js test/fetch-sample.test.js"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

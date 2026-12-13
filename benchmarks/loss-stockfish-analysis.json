@@ -1,0 +1,1438 @@
+{
+  "createdAt": "2026-10-27T10:17:46.920Z",
+  "engine": "Stockfish 19",
+  "labelSettings": {
+    "depth": 16,
+    "threads": 1,
+    "hashMb": 128
+  },
+  "labels": {
+    "path": "data/loss-stockfish.jsonl",
+    "sha256": "39bdc492e0eaa1d737191c3350d011f3ee22622cf23387f4290c5a99a3a56b22",
+    "positions": 44,
+    "terminalSkipped": 1,
+    "inadequate": 0
+  },
+  "sourcePgn": {
+    "path": "games/loss-2026-10-27.pgn",
+    "sha256": "fadcb8f8955adcd07b209a26061c3dfd61e7b1d38eb2ad1d8c7bb4af87689917"
+  },
+  "models": {
+    "data/lichess-10000-bounded-h64-e40.json": {
+      "sha256": "c9f64906d03adfdf2e6066f6cb2bf437852caaaf451f018eeae3d2e700c27db0",
+      "hidden": 64,
+      "training": {
+        "source": "data/lichess-10000.jsonl",
+        "scorePov": "white",
+        "cpScale": 400,
+        "featureSpec": "piece-square-12x64-stm-castling-piece-count-bounded-v4",
+        "seed": 1,
+        "hidden": 64,
+        "epochs": 40,
+        "learningRate": 0.002,
+        "minDepth": 12,
+        "trainPositions": 17215,
+        "rootTrainPositions": 9051,
+        "colorFlippedPositions": 8164,
+        "validationPositions": 949,
+        "skipped": 0,
+        "bestEpoch": 39,
+        "validationMse": 0.16217289543001365,
+        "split": "SHA256 of pawn/king squares, castling rights and piece counts; first byte < 26 is validation; flipped examples never enter validation"
+      },
+      "lossGameMse": 0.6617804383533308
+    },
+    "data/model-gpu-finetuned.json": {
+      "sha256": "13069dc544159d5bcc8fd633a9f30141388f56bcf78157b16e626b0aebd24683",
+      "hidden": 256,
+      "training": {
+        "source": "data/lichess-1M.jsonl",
+        "scorePov": "white",
+        "cpScale": 400,
+        "featureSpec": "piece-square-12x64-stm-castling-piece-count-bounded-v4",
+        "minDepth": 12,
+        "trainPositions": 170800,
+        "rootTrainPositions": 89920,
+        "colorFlippedPositions": 80880,
+        "validationPositions": 10080,
+        "skipped": 0,
+        "split": "SHA256 of pawn/king squares, castling rights and piece counts; first byte < 26 is validation; flipped examples never enter validation",
+        "backend": "pytorch",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 2060",
+        "torchVersion": "2.7.1+cu126",
+        "numpyVersion": "2.2.6",
+        "pythonVersion": "3.13.13",
+        "cudaRuntime": "12.6",
+        "seed": 1,
+        "hidden": 256,
+        "epochs": 30,
+        "completedEpochs": 12,
+        "learningRate": 0.001,
+        "batchSize": 2048,
+        "amp": true,
+        "optimizer": "Adam; direct material learning rate x 0.01; positional rate / sqrt(epoch)",
+        "bestEpoch": 12,
+        "validationMse": 0.15034024677579366,
+        "cacheSha256": "17daf9e9bd76e24150826fbd698f5ac3a481176c63b33b85709cf0d1463c28b5",
+        "initModel": "data/model-1M.json",
+        "elapsedSeconds": 6.697759399998176
+      },
+      "lossGameMse": 0.4778365640738604
+    },
+    "data/model-stockfish-candidate.json": {
+      "sha256": "a1b1c199a22d43510e5904f956322e5d8c66bbfaf84264472aa12cbca93d5d88",
+      "hidden": 256,
+      "training": {
+        "source": "data/stockfish-mixed-250k.jsonl",
+        "scorePov": "white",
+        "cpScale": 400,
+        "featureSpec": "piece-square-12x64-stm-castling-piece-count-bounded-v4",
+        "minDepth": 12,
+        "trainPositions": 427026,
+        "rootTrainPositions": 224920,
+        "colorFlippedPositions": 202106,
+        "validationPositions": 25124,
+        "skipped": 0,
+        "split": "SHA256 of explicit game group when present, otherwise pawn/king squares, castling rights and piece counts; first byte < 26 is validation; deduplicated positions; flipped examples never enter validation",
+        "backend": "pytorch",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 2060",
+        "torchVersion": "2.7.1+cu126",
+        "numpyVersion": "2.2.6",
+        "pythonVersion": "3.13.13",
+        "cudaRuntime": "12.6",
+        "seed": 1,
+        "hidden": 256,
+        "epochs": 20,
+        "completedEpochs": 20,
+        "learningRate": 0.0002,
+        "batchSize": 2048,
+        "amp": false,
+        "optimizer": "Adam; direct material learning rate x 0.01; positional rate / sqrt(epoch)",
+        "bestEpoch": 20,
+        "validationMse": 0.1559903697970566,
+        "cacheSha256": "cb7d5506aacde47eb98b3c1ac7ee7622b80d520e40c6e06ed83a90b98dda95f9",
+        "initModel": "data/model-gpu-finetuned.json",
+        "elapsedSeconds": 23.889141700000437,
+        "patience": 4,
+        "minDelta": 0.00005,
+        "maxMinutes": 3
+      },
+      "lossGameMse": 0.3303116941473104
+    }
+  },
+  "validationComparison": {
+    "baseline": 0.166487,
+    "candidate": 0.1559903697970566,
+    "note": "Same held-out mixed-dataset split; baseline logged rounded to six decimal places. Loss game is in training."
+  },
+  "dataset": {
+    "path": "data/stockfish-mixed-250k.jsonl",
+    "sha256": "0aae3c637a3375d8479966412465797e5efe636cde3c717ce420d17f24e7cd39",
+    "components": [
+      {
+        "path": "data/loss-stockfish.jsonl",
+        "firstRows": 44
+      },
+      {
+        "path": "data/lichess-1M.jsonl",
+        "firstRows": 250000
+      }
+    ],
+    "rootTrainPositions": 224920,
+    "colorFlippedPositions": 202106,
+    "validationPositions": 25124
+  },
+  "trainingRun": {
+    "stopReason": "epochs",
+    "completedEpochs": 20,
+    "bestEpoch": 20,
+    "bestValidationMse": 0.1559903697970566,
+    "elapsedSeconds": 24.12309980000009,
+    "history": [
+      {
+        "epoch": 1,
+        "trainMse": 0.13945659924688428,
+        "validationMse": 0.16250709955184783,
+        "seconds": 1.2970323999998072
+      },
+      {
+        "epoch": 2,
+        "trainMse": 0.13505949981675588,
+        "validationMse": 0.16080036961981073,
+        "seconds": 1.010730799999692
+      },
+      {
+        "epoch": 3,
+        "trainMse": 0.13279845848086533,
+        "validationMse": 0.15988318059611825,
+        "seconds": 1.3857809000000998
+      },
+      {
+        "epoch": 4,
+        "trainMse": 0.13123709643850726,
+        "validationMse": 0.15897165683211273,
+        "seconds": 1.0560366000008798
+      },
+      {
+        "epoch": 5,
+        "trainMse": 0.12998255302370348,
+        "validationMse": 0.1590943101902066,
+        "seconds": 0.9844898000001194
+      },
+      {
+        "epoch": 6,
+        "trainMse": 0.12892519461636998,
+        "validationMse": 0.15830490532583386,
+        "seconds": 0.9596572999998898
+      },
+      {
+        "epoch": 7,
+        "trainMse": 0.12803892320081212,
+        "validationMse": 0.1579692556948784,
+        "seconds": 0.9918864999999641
+      },
+      {
+        "epoch": 8,
+        "trainMse": 0.12728067201997068,
+        "validationMse": 0.1577462018855228,
+        "seconds": 0.9852432999996381
+      },
+      {
+        "epoch": 9,
+        "trainMse": 0.12657349171947377,
+        "validationMse": 0.15734029526050788,
+        "seconds": 0.9172678000004453
+      },
+      {
+        "epoch": 10,
+        "trainMse": 0.12593387536707368,
+        "validationMse": 0.15742862666797683,
+        "seconds": 0.9091416999999637
+      },
+      {
+        "epoch": 11,
+        "trainMse": 0.12535112945406135,
+        "validationMse": 0.15718952938736366,
+        "seconds": 0.9284463999993022
+      },
+      {
+        "epoch": 12,
+        "trainMse": 0.12484232334506563,
+        "validationMse": 0.15685978795175928,
+        "seconds": 0.9527190999997401
+      },
+      {
+        "epoch": 13,
+        "trainMse": 0.12433183408328767,
+        "validationMse": 0.15683727267440992,
+        "seconds": 0.922110900000007
+      },
+      {
+        "epoch": 14,
+        "trainMse": 0.12386775044142512,
+        "validationMse": 0.1566433808621736,
+        "seconds": 0.8953645000001416
+      },
+      {
+        "epoch": 15,
+        "trainMse": 0.12343884835173971,
+        "validationMse": 0.15673935988434864,
+        "seconds": 0.8974645999996937
+      },
+      {
+        "epoch": 16,
+        "trainMse": 0.12302050255722134,
+        "validationMse": 0.15636539444045036,
+        "seconds": 1.017490899999757
+      },
+      {
+        "epoch": 17,
+        "trainMse": 0.12262001281830615,
+        "validationMse": 0.156256199718148,
+        "seconds": 0.9339875000005122
+      },
+      {
+        "epoch": 18,
+        "trainMse": 0.12225328675830043,
+        "validationMse": 0.1563266607781653,
+        "seconds": 0.9714042000005065
+      },
+      {
+        "epoch": 19,
+        "trainMse": 0.12191099385634599,
+        "validationMse": 0.15616533206234576,
+        "seconds": 0.9078243000003567
+      },
+      {
+        "epoch": 20,
+        "trainMse": 0.1215665970134137,
+        "validationMse": 0.1559903697970566,
+        "seconds": 0.9427572000004147
+      }
+    ]
+  },
+  "realStockfishChecks": [
+    {
+      "fen": "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+      "raw": {
+        "depth": 4,
+        "type": "mate",
+        "value": 1,
+        "nodes": 106
+      },
+      "whiteCp": 10000,
+      "bestmove": "f7g7",
+      "legalAndCheckmate": true
+    },
+    {
+      "fen": "8/8/8/8/8/6k1/5q2/7K b - - 0 1",
+      "raw": {
+        "depth": 4,
+        "type": "mate",
+        "value": 1,
+        "nodes": 106
+      },
+      "whiteCp": -10000,
+      "bestmove": "f2e1",
+      "legalAndCheckmate": true
+    }
+  ],
+  "candidateNeuralSearch": {
+    "move": "f7e8",
+    "score": 99999,
+    "depth": 1,
+    "nodes": 29,
+    "timeMs": 2.6930999999999585,
+    "stopped": null,
+    "qnodes": 28,
+    "evaluations": 11,
+    "ttHits": 0,
+    "ttCutoffs": 0,
+    "betaCutoffs": 2,
+    "ttEntries": 1,
+    "legalAndCheckmate": true
+  },
+  "positions": [
+    {
+      "ply": 1,
+      "move": "1.d4",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "stockfishWhiteCp": 22,
+      "stockfishRaw": {
+        "cp": 22
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 10,
+          "targetSquaredError": 0.0008747593645664385
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": -3,
+          "targetSquaredError": 0.0038329455702674625
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 3,
+          "targetSquaredError": 0.0021538886552181402
+        }
+      }
+    },
+    {
+      "ply": 2,
+      "move": "1...Nf6",
+      "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+      "stockfishWhiteCp": 29,
+      "stockfishRaw": {
+        "cp": 29
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 27,
+          "targetSquaredError": 0.00001984768641294848
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 11,
+          "targetSquaredError": 0.001924803413606254
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 15,
+          "targetSquaredError": 0.0013046284001105015
+        }
+      }
+    },
+    {
+      "ply": 3,
+      "move": "2.c4",
+      "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "stockfishWhiteCp": 31,
+      "stockfishRaw": {
+        "cp": 31
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -2,
+          "targetSquaredError": 0.006604033744211326
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": -1,
+          "targetSquaredError": 0.006210791967846389
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 5,
+          "targetSquaredError": 0.0040832798174165715
+        }
+      }
+    },
+    {
+      "ply": 4,
+      "move": "2...c5",
+      "fen": "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "stockfishWhiteCp": 49,
+      "stockfishRaw": {
+        "cp": 49
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 21,
+          "targetSquaredError": 0.004811866670964513
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 21,
+          "targetSquaredError": 0.004961050323627428
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 28,
+          "targetSquaredError": 0.0026926759979940718
+        }
+      }
+    },
+    {
+      "ply": 5,
+      "move": "3.d5",
+      "fen": "rnbqkb1r/pp1ppppp/5n2/2pP4/2P5/8/PP2PPPP/RNBQKBNR b KQkq - 0 3",
+      "stockfishWhiteCp": 60,
+      "stockfishRaw": {
+        "cp": 60
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -27,
+          "targetSquaredError": 0.04677624938756256
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 8,
+          "targetSquaredError": 0.01673381805770144
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 24,
+          "targetSquaredError": 0.007900752995830363
+        }
+      }
+    },
+    {
+      "ply": 6,
+      "move": "3...e5",
+      "fen": "rnbqkb1r/pp1p1ppp/5n2/2pPp3/2P5/8/PP2PPPP/RNBQKBNR w KQkq e6 0 4",
+      "stockfishWhiteCp": 120,
+      "stockfishRaw": {
+        "cp": 120
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -3,
+          "targetSquaredError": 0.0894258990679776
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 29,
+          "targetSquaredError": 0.04742981428213371
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 37,
+          "targetSquaredError": 0.03918645311003575
+        }
+      }
+    },
+    {
+      "ply": 7,
+      "move": "4.Nc3",
+      "fen": "rnbqkb1r/pp1p1ppp/5n2/2pPp3/2P5/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 4",
+      "stockfishWhiteCp": 113,
+      "stockfishRaw": {
+        "cp": 113
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -16,
+          "targetSquaredError": 0.09909344791686785
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 18,
+          "targetSquaredError": 0.05316733294425869
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 17,
+          "targetSquaredError": 0.053851727212531564
+        }
+      }
+    },
+    {
+      "ply": 8,
+      "move": "4...Qa5",
+      "fen": "rnb1kb1r/pp1p1ppp/5n2/q1pPp3/2P5/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 5",
+      "stockfishWhiteCp": 140,
+      "stockfishRaw": {
+        "cp": 140
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 29,
+          "targetSquaredError": 0.06979868110061337
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 65,
+          "targetSquaredError": 0.030399077514463007
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 74,
+          "targetSquaredError": 0.023766697220368324
+        }
+      }
+    },
+    {
+      "ply": 9,
+      "move": "5.Bd2",
+      "fen": "rnb1kb1r/pp1p1ppp/5n2/q1pPp3/2P5/2N5/PP1BPPPP/R2QKBNR b KQkq - 3 5",
+      "stockfishWhiteCp": 141,
+      "stockfishRaw": {
+        "cp": 141
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -21,
+          "targetSquaredError": 0.15273993049033036
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 53,
+          "targetSquaredError": 0.0430653398279571
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 73,
+          "targetSquaredError": 0.02494300970400271
+        }
+      }
+    },
+    {
+      "ply": 10,
+      "move": "5...e4",
+      "fen": "rnb1kb1r/pp1p1ppp/5n2/q1pP4/2P1p3/2N5/PP1BPPPP/R2QKBNR w KQkq - 0 6",
+      "stockfishWhiteCp": 389,
+      "stockfishRaw": {
+        "cp": 389
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 14,
+          "targetSquaredError": 0.5118113091103446
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 109,
+          "targetSquaredError": 0.23339975024276338
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 123,
+          "targetSquaredError": 0.20464695130004673
+        }
+      }
+    },
+    {
+      "ply": 11,
+      "move": "6.Nxe4",
+      "fen": "rnb1kb1r/pp1p1ppp/5n2/q1pP4/2P1N3/8/PP1BPPPP/R2QKBNR b KQkq - 0 6",
+      "stockfishWhiteCp": 417,
+      "stockfishRaw": {
+        "cp": 417
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 27,
+          "targetSquaredError": 0.504455566820087
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 69,
+          "targetSquaredError": 0.3683649012903426
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 113,
+          "targetSquaredError": 0.2540269364410743
+        }
+      }
+    },
+    {
+      "ply": 12,
+      "move": "6...Qa6",
+      "fen": "rnb1kb1r/pp1p1ppp/q4n2/2pP4/2P1N3/8/PP1BPPPP/R2QKBNR w KQkq - 1 7",
+      "stockfishWhiteCp": 494,
+      "stockfishRaw": {
+        "cp": 494
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 8,
+          "targetSquaredError": 0.6779950864147557
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 110,
+          "targetSquaredError": 0.33191217202466416
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 162,
+          "targetSquaredError": 0.2116976345307921
+        }
+      }
+    },
+    {
+      "ply": 13,
+      "move": "7.Nxf6+",
+      "fen": "rnb1kb1r/pp1p1ppp/q4N2/2pP4/2P5/8/PP1BPPPP/R2QKBNR b KQkq - 0 7",
+      "stockfishWhiteCp": 418,
+      "stockfishRaw": {
+        "cp": 418
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 212,
+          "targetSquaredError": 0.08646030637038186
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 120,
+          "targetSquaredError": 0.23961856593962372
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 147,
+          "targetSquaredError": 0.18400834103160885
+        }
+      }
+    },
+    {
+      "ply": 14,
+      "move": "7...gxf6",
+      "fen": "rnb1kb1r/pp1p1p1p/q4p2/2pP4/2P5/8/PP1BPPPP/R2QKBNR w KQkq - 0 8",
+      "stockfishWhiteCp": 561,
+      "stockfishRaw": {
+        "cp": 561
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -16,
+          "targetSquaredError": 0.8561409090245746
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 120,
+          "targetSquaredError": 0.352979457630085
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 205,
+          "targetSquaredError": 0.17179792034400426
+        }
+      }
+    },
+    {
+      "ply": 15,
+      "move": "8.e4",
+      "fen": "rnb1kb1r/pp1p1p1p/q4p2/2pP4/2P1P3/8/PP1B1PPP/R2QKBNR b KQkq - 0 8",
+      "stockfishWhiteCp": 571,
+      "stockfishRaw": {
+        "cp": 571
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -39,
+          "targetSquaredError": 0.9762138641650913
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 173,
+          "targetSquaredError": 0.23454851605425464
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 268,
+          "targetSquaredError": 0.09391732259815731
+        }
+      }
+    },
+    {
+      "ply": 16,
+      "move": "8...h5",
+      "fen": "rnb1kb1r/pp1p1p2/q4p2/2pP3p/2P1P3/8/PP1B1PPP/R2QKBNR w KQkq - 0 9",
+      "stockfishWhiteCp": 573,
+      "stockfishRaw": {
+        "cp": 573
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -12,
+          "targetSquaredError": 0.8526002988775433
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 180,
+          "targetSquaredError": 0.2221111454873358
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 269,
+          "targetSquaredError": 0.09332112596651368
+        }
+      }
+    },
+    {
+      "ply": 17,
+      "move": "9.Nf3",
+      "fen": "rnb1kb1r/pp1p1p2/q4p2/2pP3p/2P1P3/5N2/PP1B1PPP/R2QKB1R b KQkq - 1 9",
+      "stockfishWhiteCp": 558,
+      "stockfishRaw": {
+        "cp": 558
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -29,
+          "targetSquaredError": 0.9149002177866045
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 170,
+          "targetSquaredError": 0.23361765287773034
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 283,
+          "targetSquaredError": 0.07537248557934972
+        }
+      }
+    },
+    {
+      "ply": 18,
+      "move": "9...Bg7",
+      "fen": "rnb1k2r/pp1p1pb1/q4p2/2pP3p/2P1P3/5N2/PP1B1PPP/R2QKB1R w KQkq - 2 10",
+      "stockfishWhiteCp": 584,
+      "stockfishRaw": {
+        "cp": 584
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -17,
+          "targetSquaredError": 0.8840783515822053
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 200,
+          "targetSquaredError": 0.18968764631509757
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 295,
+          "targetSquaredError": 0.07312660176479738
+        }
+      }
+    },
+    {
+      "ply": 19,
+      "move": "10.Be2",
+      "fen": "rnb1k2r/pp1p1pb1/q4p2/2pP3p/2P1P3/5N2/PP1BBPPP/R2QK2R b KQkq - 3 10",
+      "stockfishWhiteCp": 601,
+      "stockfishRaw": {
+        "cp": 601
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -36,
+          "targetSquaredError": 0.9931505990991414
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 166,
+          "targetSquaredError": 0.2633426422297529
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 254,
+          "targetSquaredError": 0.11831345611847466
+        }
+      }
+    },
+    {
+      "ply": 20,
+      "move": "10...h4",
+      "fen": "rnb1k2r/pp1p1pb1/q4p2/2pP4/2P1P2p/5N2/PP1BBPPP/R2QK2R w KQkq - 0 11",
+      "stockfishWhiteCp": 596,
+      "stockfishRaw": {
+        "cp": 596
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 3,
+          "targetSquaredError": 0.8024990330776356
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 186,
+          "targetSquaredError": 0.2194938832600205
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 272,
+          "targetSquaredError": 0.09742456774386742
+        }
+      }
+    },
+    {
+      "ply": 21,
+      "move": "11.h3",
+      "fen": "rnb1k2r/pp1p1pb1/q4p2/2pP4/2P1P2p/5N1P/PP1BBPP1/R2QK2R b KQkq - 0 11",
+      "stockfishWhiteCp": 600,
+      "stockfishRaw": {
+        "cp": 600
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -21,
+          "targetSquaredError": 0.9147409203164018
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 173,
+          "targetSquaredError": 0.24805979157169367
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 282,
+          "targetSquaredError": 0.08840630298592522
+        }
+      }
+    },
+    {
+      "ply": 22,
+      "move": "11...f5",
+      "fen": "rnb1k2r/pp1p1pb1/q7/2pP1p2/2P1P2p/5N1P/PP1BBPP1/R2QK2R w KQkq - 0 12",
+      "stockfishWhiteCp": 692,
+      "stockfishRaw": {
+        "cp": 692
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 20,
+          "targetSquaredError": 0.7889982916092537
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 176,
+          "targetSquaredError": 0.2753474263582873
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 261,
+          "targetSquaredError": 0.13316017367616897
+        }
+      }
+    },
+    {
+      "ply": 23,
+      "move": "12.exf5",
+      "fen": "rnb1k2r/pp1p1pb1/q7/2pP1P2/2P4p/5N1P/PP1BBPP1/R2QK2R b KQkq - 0 12",
+      "stockfishWhiteCp": 676,
+      "stockfishRaw": {
+        "cp": 676
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 34,
+          "targetSquaredError": 0.7196446378104464
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 82,
+          "targetSquaredError": 0.5350179325353591
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 200,
+          "targetSquaredError": 0.2226057721686738
+        }
+      }
+    },
+    {
+      "ply": 24,
+      "move": "12...d6",
+      "fen": "rnb1k2r/pp3pb1/q2p4/2pP1P2/2P4p/5N1P/PP1BBPP1/R2QK2R w KQkq - 0 13",
+      "stockfishWhiteCp": 699,
+      "stockfishRaw": {
+        "cp": 699
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 59,
+          "targetSquaredError": 0.6328387988597455
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 108,
+          "targetSquaredError": 0.45856099435388975
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 239,
+          "targetSquaredError": 0.16465399924330038
+        }
+      }
+    },
+    {
+      "ply": 25,
+      "move": "13.Bd3",
+      "fen": "rnb1k2r/pp3pb1/q2p4/2pP1P2/2P4p/3B1N1P/PP1B1PP1/R2QK2R b KQkq - 1 13",
+      "stockfishWhiteCp": 686,
+      "stockfishRaw": {
+        "cp": 686
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 20,
+          "targetSquaredError": 0.7851960458595229
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 115,
+          "targetSquaredError": 0.4310081807892048
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 273,
+          "targetSquaredError": 0.11802997992004367
+        }
+      }
+    },
+    {
+      "ply": 26,
+      "move": "13...Bxb2",
+      "fen": "rnb1k2r/pp3p2/q2p4/2pP1P2/2P4p/3B1N1P/Pb1B1PP1/R2QK2R w KQkq - 0 14",
+      "stockfishWhiteCp": 704,
+      "stockfishRaw": {
+        "cp": 704
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 19,
+          "targetSquaredError": 0.8012995996427289
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 163,
+          "targetSquaredError": 0.3086667772335958
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 304,
+          "targetSquaredError": 0.09086072843573097
+        }
+      }
+    },
+    {
+      "ply": 27,
+      "move": "14.Rb1",
+      "fen": "rnb1k2r/pp3p2/q2p4/2pP1P2/2P4p/3B1N1P/Pb1B1PP1/1R1QK2R b Kkq - 1 14",
+      "stockfishWhiteCp": 647,
+      "stockfishRaw": {
+        "cp": 647
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 3,
+          "targetSquaredError": 0.8414011953470113
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 92,
+          "targetSquaredError": 0.48674517365850345
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 252,
+          "targetSquaredError": 0.13426971806002244
+        }
+      }
+    },
+    {
+      "ply": 28,
+      "move": "14...Bf6",
+      "fen": "rnb1k2r/pp3p2/q2p1b2/2pP1P2/2P4p/3B1N1P/P2B1PP1/1R1QK2R w Kkq - 2 15",
+      "stockfishWhiteCp": 669,
+      "stockfishRaw": {
+        "cp": 669
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 85,
+          "targetSquaredError": 0.5205517227822435
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 119,
+          "targetSquaredError": 0.4121911930342174
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 268,
+          "targetSquaredError": 0.1199722755887415
+        }
+      }
+    },
+    {
+      "ply": 29,
+      "move": "15.O-O",
+      "fen": "rnb1k2r/pp3p2/q2p1b2/2pP1P2/2P4p/3B1N1P/P2B1PP1/1R1Q1RK1 b kq - 3 15",
+      "stockfishWhiteCp": 644,
+      "stockfishRaw": {
+        "cp": 644
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 63,
+          "targetSquaredError": 0.5872112419939225
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 133,
+          "targetSquaredError": 0.36296835293382806
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 266,
+          "targetSquaredError": 0.11619480653722779
+        }
+      }
+    },
+    {
+      "ply": 30,
+      "move": "15...Nc6",
+      "fen": "r1b1k2r/pp3p2/q1np1b2/2pP1P2/2P4p/3B1N1P/P2B1PP1/1R1Q1RK1 w kq - 4 16",
+      "stockfishWhiteCp": 931,
+      "stockfishRaw": {
+        "cp": 931
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 73,
+          "targetSquaredError": 0.6392890292017986
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 112,
+          "targetSquaredError": 0.5014290004676641
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 237,
+          "targetSquaredError": 0.20227611494418182
+        }
+      }
+    },
+    {
+      "ply": 31,
+      "move": "16.dxc6",
+      "fen": "r1b1k2r/pp3p2/q1Pp1b2/2p2P2/2P4p/3B1N1P/P2B1PP1/1R1Q1RK1 b kq - 0 16",
+      "stockfishWhiteCp": 955,
+      "stockfishRaw": {
+        "cp": 955
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 218,
+          "targetSquaredError": 0.23689470508413268
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 208,
+          "targetSquaredError": 0.2546976286503879
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 348,
+          "targetSquaredError": 0.07961724298994366
+        }
+      }
+    },
+    {
+      "ply": 32,
+      "move": "16...bxc6",
+      "fen": "r1b1k2r/p4p2/q1pp1b2/2p2P2/2P4p/3B1N1P/P2B1PP1/1R1Q1RK1 w kq - 0 17",
+      "stockfishWhiteCp": 1013,
+      "stockfishRaw": {
+        "cp": 1013
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 160,
+          "targetSquaredError": 0.368177842353719
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 125,
+          "targetSquaredError": 0.46987120331316656
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 250,
+          "targetSquaredError": 0.1880439040309213
+        }
+      }
+    },
+    {
+      "ply": 33,
+      "move": "17.Bg5",
+      "fen": "r1b1k2r/p4p2/q1pp1b2/2p2PB1/2P4p/3B1N1P/P4PP1/1R1Q1RK1 b kq - 1 17",
+      "stockfishWhiteCp": 1054,
+      "stockfishRaw": {
+        "cp": 1054
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 130,
+          "targetSquaredError": 0.4556393502397505
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 125,
+          "targetSquaredError": 0.4735038314802475
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 255,
+          "targetSquaredError": 0.18254458054176748
+        }
+      }
+    },
+    {
+      "ply": 34,
+      "move": "17...Bd8",
+      "fen": "r1bbk2r/p4p2/q1pp4/2p2PB1/2P4p/3B1N1P/P4PP1/1R1Q1RK1 w kq - 2 18",
+      "stockfishWhiteCp": 1139,
+      "stockfishRaw": {
+        "cp": 1139
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 222,
+          "targetSquaredError": 0.2393548900436661
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 199,
+          "targetSquaredError": 0.283378931697466
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 352,
+          "targetSquaredError": 0.08196297691004954
+        }
+      }
+    },
+    {
+      "ply": 35,
+      "move": "18.Re1+",
+      "fen": "r1bbk2r/p4p2/q1pp4/2p2PB1/2P4p/3B1N1P/P4PP1/1R1QR1K1 b kq - 3 18",
+      "stockfishWhiteCp": 1178,
+      "stockfishRaw": {
+        "cp": 1178
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 184,
+          "targetSquaredError": 0.3192339715989427
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 223,
+          "targetSquaredError": 0.2376870225434714
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 373,
+          "targetSquaredError": 0.06879577116091865
+        }
+      }
+    },
+    {
+      "ply": 36,
+      "move": "18...Kd7",
+      "fen": "r1bb3r/p2k1p2/q1pp4/2p2PB1/2P4p/3B1N1P/P4PP1/1R1QR1K1 w - - 4 19",
+      "stockfishWhiteCp": 1296,
+      "stockfishRaw": {
+        "cp": 1296
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 278,
+          "targetSquaredError": 0.1571485687932571
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 318,
+          "targetSquaredError": 0.11223893770690337
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 453,
+          "targetSquaredError": 0.034241141103961995
+        }
+      }
+    },
+    {
+      "ply": 37,
+      "move": "19.Bf1",
+      "fen": "r1bb3r/p2k1p2/q1pp4/2p2PB1/2P4p/5N1P/P4PP1/1R1QRBK1 b - - 5 19",
+      "stockfishWhiteCp": 1282,
+      "stockfishRaw": {
+        "cp": 1282
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 163,
+          "targetSquaredError": 0.37249806248218853
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 292,
+          "targetSquaredError": 0.13977643162390624
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 435,
+          "targetSquaredError": 0.0402583876450786
+        }
+      }
+    },
+    {
+      "ply": 38,
+      "move": "19...Re8",
+      "fen": "r1bbr3/p2k1p2/q1pp4/2p2PB1/2P4p/5N1P/P4PP1/1R1QRBK1 w - - 6 20",
+      "stockfishWhiteCp": 1328,
+      "stockfishRaw": {
+        "cp": 1328
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 192,
+          "targetSquaredError": 0.304692776116533
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 151,
+          "targetSquaredError": 0.40526936142759873
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 293,
+          "targetSquaredError": 0.13943999821293152
+        }
+      }
+    },
+    {
+      "ply": 39,
+      "move": "20.Qxd6+",
+      "fen": "r1bbr3/p2k1p2/q1pQ4/2p2PB1/2P4p/5N1P/P4PP1/1R2RBK1 b - - 0 20",
+      "stockfishWhiteCp": 10000,
+      "stockfishRaw": {
+        "mate": 3
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": 296,
+          "targetSquaredError": 0.1333439940406661
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": 261,
+          "targetSquaredError": 0.17727649988798266
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": 408,
+          "targetSquaredError": 0.050572451620168456
+        }
+      }
+    },
+    {
+      "ply": 40,
+      "move": "20...Kxd6",
+      "fen": "r1bbr3/p4p2/q1pk4/2p2PB1/2P4p/5N1P/P4PP1/1R2RBK1 w - - 0 21",
+      "stockfishWhiteCp": 10000,
+      "stockfishRaw": {
+        "mate": 3
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -191,
+          "targetSquaredError": 2.0730406351005812
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": -198,
+          "targetSquaredError": 2.11444042800538
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": -186,
+          "targetSquaredError": 2.042546152823374
+        }
+      }
+    },
+    {
+      "ply": 41,
+      "move": "21.Red1+",
+      "fen": "r1bbr3/p4p2/q1pk4/2p2PB1/2P4p/5N1P/P4PP1/1R1R1BK1 b - - 1 21",
+      "stockfishWhiteCp": 10000,
+      "stockfishRaw": {
+        "mate": 2
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -214,
+          "targetSquaredError": 2.20301158167859
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": -220,
+          "targetSquaredError": 2.2381051051534318
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": -193,
+          "targetSquaredError": 2.085763214891422
+        }
+      }
+    },
+    {
+      "ply": 42,
+      "move": "21...Kc7",
+      "fen": "r1bbr3/p1k2p2/q1p5/2p2PB1/2P4p/5N1P/P4PP1/1R1R1BK1 w - - 2 22",
+      "stockfishWhiteCp": 10000,
+      "stockfishRaw": {
+        "mate": 2
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -201,
+          "targetSquaredError": 2.1290566700160776
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": -239,
+          "targetSquaredError": 2.341275941150665
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": -199,
+          "targetSquaredError": 2.11792864701411
+        }
+      }
+    },
+    {
+      "ply": 43,
+      "move": "22.Bf4+",
+      "fen": "r1bbr3/p1k2p2/q1p5/2p2P2/2P2B1p/5N1P/P4PP1/1R1R1BK1 b - - 3 22",
+      "stockfishWhiteCp": 10000,
+      "stockfishRaw": {
+        "mate": 1
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -223,
+          "targetSquaredError": 2.253952105582587
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": -266,
+          "targetSquaredError": 2.4855318246700864
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": -213,
+          "targetSquaredError": 2.1985021722652225
+        }
+      }
+    },
+    {
+      "ply": 44,
+      "move": "22...Re5",
+      "fen": "r1bb4/p1k2p2/q1p5/2p1rP2/2P2B1p/5N1P/P4PP1/1R1R1BK1 w - - 4 23",
+      "stockfishWhiteCp": 10000,
+      "stockfishRaw": {
+        "mate": 1
+      },
+      "group": "pgn:6c5057f96df7b1f1eabce423769e636cce69c0a9cad540bff78ccf8667c84010",
+      "partition": "training",
+      "models": {
+        "data/lichess-10000-bounded-h64-e40.json": {
+          "whiteCp": -198,
+          "targetSquaredError": 2.110672393234919
+        },
+        "data/model-gpu-finetuned.json": {
+          "whiteCp": -209,
+          "targetSquaredError": 2.174959541749383
+        },
+        "data/model-stockfish-candidate.json": {
+          "whiteCp": -195,
+          "targetSquaredError": 2.0955315731795756
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Loss-game errors are training diagnostics, not a held-out strength test.",
+    "Stockfish and network centipawn conventions are recorded; centipawn loss from separate fixed-depth searches is approximate.",
+    "The v4 positional correction is bounded; additional labels alone cannot remove all representation limits."
+  ],
+  "labelExecutable": {
+    "path": "tools/stockfish/stockfish-windows-x86-64-universal.exe",
+    "sha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+  },
+  "decision": {
+    "candidate": "data/model-stockfish-candidate.json",
+    "defaultModel": "data/lichess-10000-bounded-h64-e40.json",
+    "promoted": false,
+    "reason": "Only a short 150 ms screening is available; actual competition-clock strength remains unmeasured."
+  },
+  "matches": [
+    "benchmarks/match-stockfish-candidate-default.json",
+    "benchmarks/match-stockfish-candidate-material.json"
+  ]
+}

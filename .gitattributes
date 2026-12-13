@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Preserve trained artifacts and recorded hashes byte for byte.
+*.json -text
+*.jsonl -text

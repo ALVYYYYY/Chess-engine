@@ -1,0 +1,4 @@
+# PyTorch CUDA 12.6 build for GPU training (see docs/training.md).
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.7.1+cu126
+numpy==2.2.6
